@@ -1,0 +1,8 @@
+#!/bin/sh
+# Blocks direct commits on the main branch.
+branch=$(git symbolic-ref --quiet --short HEAD || true)
+case "$branch" in
+  main|master)
+    echo "Commit blocked on '$branch'. Create a worktree (see AGENTS.md)." >&2
+    exit 1 ;;
+esac

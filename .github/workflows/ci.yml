@@ -1,0 +1,15 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck install.sh test/install.test.sh template/scripts/verify.sh template/.githooks/pre-commit template/.githooks/pre-push
+      - name: Install test
+        run: bash test/install.test.sh
