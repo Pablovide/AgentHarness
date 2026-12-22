@@ -20,7 +20,7 @@ check() { # check <description> <expected exit code> <command...>
 
 git init -q --bare "$tmp/origin.git"
 git init -q -b main "$tmp/repo"
-cd "$tmp/repo"
+cd "$tmp/repo" || exit 1
 git config user.name test; git config user.email test@example.com
 mkdir -p src tests web/node_modules
 touch src/.keep tests/.keep
@@ -50,7 +50,7 @@ git fetch -q origin main
 git worktree add -q .worktrees/t -b feat/t origin/chore/agents
 mkdir -p .worktrees/t/web/node_modules
 (
-  cd .worktrees/t
+  cd .worktrees/t || exit 1
   sed -i.bak 's/echo tests passed/exit 1/' web/package.json && rm web/package.json.bak
   git commit -qam "break tests"
 )

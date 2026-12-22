@@ -10,6 +10,7 @@ done
 
 # Keep the hook's git variables from affecting the tests.
 root=$(git rev-parse --show-toplevel) || exit 1
+# shellcheck disable=SC2046  # word splitting is intended: one variable per word
 unset $(git rev-parse --local-env-vars)
 cd "$root" || exit 1
 exec bash scripts/verify.sh </dev/null
