@@ -78,3 +78,7 @@ What repetitive tasks have I asked you to do in this project? Suggest which ones
 ## Added on top of Milan's workflow
 
 `verify.sh` failing when it finds nothing to verify, the task states in `TASKS.md`, checking that the PR is merged before deleting the branch, and the installer.
+
+## License
+
+[MIT](LICENSE)
